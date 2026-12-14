@@ -6,6 +6,13 @@
 <meta name="theme-color" content="#12100E">
 <title>JuneX SeedAsk · 工作台</title>
 <link rel="stylesheet" href="style.css">
+<style>
+/* stats-compact：画布里的四格指标压成一行，不留空块 */
+.canvas .stats{grid-template-columns:repeat(4,1fr);gap:10px;padding:11px 12px}
+.canvas .stats .stat{padding:0;background:none;border:0}
+.canvas .stats .stat .v{font-size:15px}
+.canvas .stats .stat .l{color:var(--pv-3)}
+</style>
 </head>
 <body>
 
@@ -73,7 +80,7 @@
   <div class="row"><b>七轮在问什么</b><span>定调子 → 排骨架 → 治关键病 → 定批量 → 定交付 → 挂部件 → 定边界。每轮只问一个取舍。</b></div>
   <div class="row"><b>卡从哪来</b><span>卡片标题与编号取自 kb.json 真卡（本包内置 31 张节选），排序按当前意图重排。</span></div>
   <div class="row"><b>清单能干嘛</b><span>导出七轮决策 + 命中卡 + 步骤 + 边界，可直接投总黑板 A 区。</span></div>
-  <div class="row"><b>热更新怎么走</b><span>App 启动时向 GitHub 取最新提交，命中新版本就从 CDN 加载新版界面；没网或取不到就跑包内离线版。</span></div>
+  <div class="row"><b>热更新怎么走</b><span>App 启动时向 GitHub 取最新提交，把三个文件内联成一个页面再渲染；没网或取不到就跑包内离线版。</span></div>
   <div class="row"><b>没做的</b><span>没有登录、没有支付、没有在线人数；指标只写实测的 115 / 9 / 183 / 112。</b></div>
   <button class="aback" onclick="toggleAbout()">← 回到工作台</button>
 </section>
