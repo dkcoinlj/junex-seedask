@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12100E">
+<title>JuneX SeedAsk · 工作台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">J</div>
+  <div><div class="bname">SeedAsk</div><div class="bver" id="ver">v1.0.0</div></div>
+  <div class="grow">
+    <button class="sw on" data-s="cream" onclick="setSkin('cream')"></button>
+    <button class="sw" data-s="charcoal" onclick="setSkin('charcoal')"></button>
+    <button class="sw" data-s="paper" onclick="setSkin('paper')"></button>
+    <button class="sw" data-s="night" onclick="setSkin('night')"></button>
+    <button class="icobtn" onclick="toggleAbout()" style="width:auto;padding:0 9px;font-size:12px">说明</button>
+  </div>
+</div>
+
+<!-- 首页 -->
+<section class="home" id="home">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="kick">JUNEX · KNOWLEDGE WORKBENCH</div>
+  <h1>说一句<br>长出<em>做法</em>。</h1>
+  <p class="lead">左边不用挑卡，右边不用翻页。答七轮，带走一份能开工的清单。</p>
+  <div class="seeds scroll">
+    <button class="seed" onclick="seed('我想一周做 5 条不穿帮的口播视频')">一周 5 条口播视频</button>
+    <button class="seed" onclick="seed('我要给客户做一个能收单的落地页')">能收单的落地页</button>
+    <button class="seed" onclick="seed('我想把私域从有人看做到有人买')">私域：有人看→有人买</button>
+  </div>
+  <div class="how">
+    <div class="howline"><span>定调子</span><span>排骨架</span><span>治关键病</span><span>定批量</span><span>定交付</span><span>挂部件</span><span>定边界</span></div>
+    <p class="howp">七轮只让你做取舍，不让你写方案。每选一次，右边画布就长一块，最后拼成一份能派活的清单。</p>
+  </div>
+  <div class="stats3">
+    <div class="stat"><div class="v">115</div><div class="l">卡片</div></div>
+    <div class="stat"><div class="v">9</div><div class="l">分类</div></div>
+    <div class="stat"><div class="v">7</div><div class="l">轮定方案</div></div>
+  </div>
+  <div class="ask">
+    <textarea id="idea" rows="2" placeholder="比如：我想一周做 5 条不穿帮的口播视频"></textarea>
+    <div class="askrow"><span class="hint">本地规则引擎 · 不联网也能跑</span><span style="flex:1"></span><button class="btn" onclick="startFromIdea()">开工</button></div>
+  </div>
+</section>
+
+<!-- 工作台 -->
+<section class="studio" id="studio">
+  <div class="cwrap">
+    <div class="canvas" id="canvas" data-pv="cream"></div>
+  </div>
+  <aside class="mentor">
+    <div class="mhead">
+      <div class="mrow"><span class="mintent" id="mIntent">待选意图</span><span class="mround" id="mRound">1/7</span></div>
+      <div class="ptrack" id="track"></div>
+    </div>
+    <div class="mfeed" id="feed"></div>
+    <div class="mfoot">
+      <input id="custom" placeholder="不想选？直接说改法…" onkeydown="if(event.key==='Enter'){customAnswer()}">
+      <button onclick="customAnswer()">发送</button>
+    </div>
+  </aside>
+</section>
+
+<!-- 说明 -->
+<section class="about" id="about">
+  <div class="kick">HOW IT IS MIXED</div>
+  <h2>三套风格，各拿一半</h2>
+  <p>Kimi 给骨架：上画布下导师、七轮进度、挂件库。DeepSeek 给光和追问：补一句就上图。Claude 给换肤规矩：皮肤只在画布里换，工作台不动。绿色整体不用，主色是奶油白 + 橙。</p>
+  <div class="row"><b>七轮在问什么</b><span>定调子 → 排骨架 → 治关键病 → 定批量 → 定交付 → 挂部件 → 定边界。每轮只问一个取舍。</b></div>
+  <div class="row"><b>卡从哪来</b><span>卡片标题与编号取自 kb.json 真卡（本包内置 31 张节选），排序按当前意图重排。</span></div>
+  <div class="row"><b>清单能干嘛</b><span>导出七轮决策 + 命中卡 + 步骤 + 边界，可直接投总黑板 A 区。</span></div>
+  <div class="row"><b>热更新怎么走</b><span>App 启动时向 GitHub 取最新提交，命中新版本就从 CDN 加载新版界面；没网或取不到就跑包内离线版。</span></div>
+  <div class="row"><b>没做的</b><span>没有登录、没有支付、没有在线人数；指标只写实测的 115 / 9 / 183 / 112。</b></div>
+  <button class="aback" onclick="toggleAbout()">← 回到工作台</button>
+</section>
+
+<div class="mask" id="mask" onclick="closeSheets()"></div>
+
+<!-- 卡片详情 -->
+<div class="sheet" id="sheetCard">
+  <div class="shead"><span class="mround" id="cNum">#—</span><h3 id="cTitle">—</h3><button class="x" onclick="closeSheets()">✕</button></div>
+  <div class="sbody" id="cBody"></div>
+  <div class="sfoot"><button class="btn" onclick="useCard()">今天用它</button><button class="bg" onclick="closeSheets()">关掉</button></div>
+</div>
+
+<!-- 挂件库 -->
+<div class="sheet" id="sheetWg">
+  <div class="shead"><h3>挂一个部件</h3><button class="x" onclick="closeSheets()">✕</button></div>
+  <div class="sbody">
+    <p class="lead">只挂当前最缺的那一个。点一下就长到画布上；灰的不装样子，是还没接。</p>
+    <div class="wglist" id="wgList"></div>
+  </div>
+</div>
+
+<!-- 导出 -->
+<div class="sheet" id="sheetMd">
+  <div class="shead"><h3>执行清单.md</h3><button class="x" onclick="closeSheets()">✕</button></div>
+  <pre class="md" id="mdOut"></pre>
+  <div class="sfoot"><button class="bg" onclick="copyMd()">复制</button><button class="btn" onclick="saveMd()">存成 .md</button></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
