@@ -7,6 +7,12 @@
 <title>JuneX SeedAsk · 工作台</title>
 <link rel="stylesheet" href="style.css">
 <style>
+/* 首页中部：画布会长成什么样，三行示意 */
+.prev{margin-top:18px;border:1px solid var(--line);border-radius:16px;padding:12px 13px;background:rgba(255,255,255,.025)}
+.prev .ph{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#E7A277;margin-bottom:8px}
+.pvrow{display:flex;gap:9px;align-items:baseline;padding:6px 0;border-bottom:1px dashed var(--line);font-size:12.5px;color:var(--dim)}
+.pvrow:last-child{border:0}
+.pvn{font-family:var(--mono);font-size:10px;color:var(--mut);flex:none}
 /* stats-compact：画布里的四格指标压成一行，不留空块 */
 .canvas .stats{grid-template-columns:repeat(4,1fr);gap:10px;padding:11px 12px}
 .canvas .stats .stat{padding:0;background:none;border:0}
@@ -42,6 +48,12 @@
   <div class="how">
     <div class="howline"><span>定调子</span><span>排骨架</span><span>治关键病</span><span>定批量</span><span>定交付</span><span>挂部件</span><span>定边界</span></div>
     <p class="howp">七轮只让你做取舍，不让你写方案。每选一次，右边画布就长一块，最后拼成一份能派活的清单。</p>
+  </div>
+  <div class="prev">
+    <div class="ph">画布会长成什么样</div>
+    <div class="pvrow"><span class="pvn">01</span><span>任务卡：本周要做的事，一句话钉死</span></div>
+    <div class="pvrow"><span class="pvn">02</span><span>卡流：命中的知识库卡片，只留用得上的</span></div>
+    <div class="pvrow"><span class="pvn">03</span><span>清单：七轮决策 + 步骤 + 边界，导出 .md</span></div>
   </div>
   <div class="stats3">
     <div class="stat"><div class="v">115</div><div class="l">卡片</div></div>
